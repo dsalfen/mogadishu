@@ -1,0 +1,20 @@
+{
+  "name": "mogadishu",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Auditable data-workflow engine — Layer 0 (headless Node + TypeScript)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx src/cli/demo.ts",
+    "gen-fixture": "tsx test/fixtures/generate.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
