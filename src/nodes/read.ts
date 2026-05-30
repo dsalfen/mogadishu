@@ -291,10 +291,19 @@ export class ReadNode implements Node<ReadParams> {
     return { schema: knownSchema(this.params.fields), problems: [] };
   }
 
+  /**
+   * Source content hashes — proof of exactly what bytes ran. The runner records
+   * these into the StepRecord; rerunning re-hashes, so a changed input is flagged.
+   * Read is the one node that defines this (the outside-world seam).
+   */
+  sourceHashes(io: ExecContext["io"]): string[] {
+    const bytes = io.readBytes(this.params.path);
+    return [io.hash(bytes)];
+  }
+
   execute(_inputs: Table[], ctx: ExecContext): NodeResult {
     const bytes = ctx.io.readBytes(this.params.path);
     const text = ctx.io.decodeUtf8(bytes);
-    void ctx.io.hash(bytes); // hashing happens in the runner via inputHashes; touch here keeps the seam explicit
 
     const rows = parseDelimited(text, this.params.delimiter).slice(this.params.skipRows);
     const dataRows = this.params.hasHeader ? rows.slice(1) : rows;
